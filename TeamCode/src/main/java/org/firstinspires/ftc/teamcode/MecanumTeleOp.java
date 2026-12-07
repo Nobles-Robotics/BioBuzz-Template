@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
  * Example of a Mecanum TeleOp
  */
 @TeleOp(name = "Mecanum TeleOp", group = "TeleOp")
-public class MainTeleOp extends LinearOpMode {
+public class MecanumTeleOp extends LinearOpMode {
 
     @Override
     public void runOpMode() {

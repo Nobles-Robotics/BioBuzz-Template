@@ -2,7 +2,7 @@
 
 This is the folder you write your robot code in. You will basically never touch anything besides this folder.
 
-There are example TeleOps and Autos (`MainTeleOp.java` and `autos/MainAuto.java`). The folders are a suggested file structure. 
+There are example TeleOps and Autos (`MecanumTeleOp.java`, `TankDriveTeleOp.java` and `autos/MainAuto.java`). The folders are a suggested file structure. 
 Read them over and understand them!
 ---
 
@@ -10,7 +10,8 @@ Read them over and understand them!
 
 ```text
 teamcode/
-├── MainTeleOp.java        example TeleOp (driver-controlled)
+├── MecanumTeleOp.java     example TeleOp (driver-controlled, mecanum)
+├── TankDriveTeleOp.java   example TeleOp (driver-controlled, 6-wheel tank)
 ├── autos/
 │   └── MainAuto.java      example Autonomous (encoder-based)
 ├── subsystems/            one class per mechanism on the robot
@@ -23,10 +24,18 @@ teamcode/
 └── pedro/                 Pedro Pathing config
 ```
 
-### `MainTeleOp.java`
+### `MecanumTeleOp.java`
 
 A mecanum TeleOp that drives the robot. It reads `gamepad1`, runs calculations and then sets the poewrs of the motor. It expects four motors named `frontLeft`, `backLeft`, `frontRight`, and `backRight`
 in your robot configuration.
+
+### `TankDriveTeleOp.java`
+
+A 6-wheel tank (differential) TeleOp, 3 wheels per side. The front wheels are omni so the long
+wheelbase can turn without scrubbing, but that is a build detail only: all six motors get the same
+power for their side. Driving is arcade style (left stick for forward/back, right stick to turn).
+It expects six motors named `leftFront`, `leftMiddle`, `leftBack`, `rightFront`, `rightMiddle`, and
+`rightBack`. Six motors needs an Expansion Hub, since a Control Hub only has four motor ports.
 
 ### `autos/MainAuto.java`
 
